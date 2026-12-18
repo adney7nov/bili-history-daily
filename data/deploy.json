@@ -6,5 +6,7 @@
   "site_name": "今日历史长视频",
   "source_dir": "/workspace/bili-history-daily/site",
   "entry": "/workspace/bili-history-daily/site/index.html",
+  "repo_url": "https://github.com/adney7nov/bili-history-daily",
+  "repo_clone": "gh repo clone adney7nov/bili-history-daily /workspace/bili-history-daily",
   "note": "重新部署同一 site_id 时 URL 不变；不要新建站点，否则会换域名。"
 }

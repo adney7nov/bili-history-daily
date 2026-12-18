@@ -91,6 +91,11 @@ fail() {
 }
 
 # ---------- 0. 拉取仓库 ----------
+# 本环境全局 git config 不可写，凭据助手改在仓库本地配置里，且只在缺失时补
+if [ -n "$REMOTE" ] && [ -d .git ] && [ -z "$(git config --local --get credential.helper 2>/dev/null || true)" ]; then
+  git config --local credential.helper '!/usr/bin/gh auth git-credential'
+fi
+
 if [ "$MODE" != "dry" ] || [ -d .git ]; then
   if [ -d .git ]; then
     if [ -n "$REMOTE" ]; then
