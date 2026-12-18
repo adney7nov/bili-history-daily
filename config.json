@@ -1,0 +1,78 @@
+{
+  "_comment": "抓取与筛选的配置。改题材/阈值只动这个文件；改筛选逻辑动 policy/current_policy.py。",
+  "topics": [
+    {
+      "id": "person",
+      "name": "历史人物",
+      "keywords": ["历史人物", "历史人物传记", "历史名将", "帝王 一生", "古代人物 故事", "权臣 历史", "王朝 兴衰", "历史人物 冷门"]
+    },
+    {
+      "id": "war",
+      "name": "战争史",
+      "keywords": ["战争史", "战役 历史", "二战 历史", "古代战争", "抗战 历史", "军事史", "会战 复盘", "战争 全过程"]
+    },
+    {
+      "id": "rare_country",
+      "name": "冷门国家",
+      "keywords": ["冷门国家", "小国历史", "被遗忘的国家", "小国 政变", "非洲 国家 历史", "太平洋岛国", "殖民地 独立", "巴尔干 历史"]
+    },
+    {
+      "id": "geo",
+      "name": "地理",
+      "keywords": ["地理 历史", "地缘 历史", "地理冷知识", "地图 历史", "河流 文明", "山脉 地理", "气候 历史", "海洋 地理"]
+    }
+  ],
+  "fetch": {
+    "keywords_per_run": 2,
+    "max_pages": 3,
+    "orders": ["totalrank", "click"],
+    "min_interval_sec": 2.5,
+    "max_retries": 2,
+    "timeout_sec": 15,
+    "user_agents": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15"
+    ]
+  },
+  "thresholds": {
+    "min_duration_sec": 600,
+    "max_duration_sec": 10800,
+    "min_play": 50000,
+    "max_age_days": 540,
+    "min_age_days": 2,
+    "min_title_len": 8
+  },
+  "relevance": {
+    "_comment": "题材相关性词库：标题/标签/简介至少命中 1 个，才算这个题材的内容，防止搜索结果跑偏",
+    "person": ["历史", "人物", "传记", "帝王", "皇帝", "名将", "将军", "宰相", "权臣", "太后", "生平", "一生", "王朝", "皇权", "改革家", "名人"],
+    "war": ["战", "军事", "军队", "兵法", "会战", "抗战", "内战", "侵华", "兵", "军团", "武器"],
+    "rare_country": ["国家", "小国", "冷门", "被遗忘", "帝国", "王国", "公国", "政权", "政变", "独立", "殖民地", "边疆"],
+    "geo": ["地理", "地图", "地缘", "地形", "山川", "河流", "气候", "边界", "边境", "纬度", "大陆", "海洋", "岛", "半岛", "山脉", "沙漠", "极地", "坐标"]
+  },
+  "exclude_keywords": [
+    "搬运", "切片", "二创", "二創", "转载", "AI配音", "AI 配音", "ai配音",
+    "合集", "拼盘", "混剪", "全集", "精选片段", "纯享", "录播", "鬼畜",
+    "一口气", "盘点", "排行榜", "top10", "Top10", "下饭", "电子榨菜",
+    "架空", "推演", "假如", "如果当时", "脑洞", "虚构",
+    "游戏", "实况", "钢4", "钢铁雄心", "欧陆风云", "文明6", "P社", "战棋",
+    "拉片", "影评", "电影解说", "影视解说", "剧评",
+    "自驾", "旅游", "打卡", "vlog", "Vlog", "VLOG", "攻略", "游记", "探店", "穷游", "挑战",
+    "reaction", "Reaction", "直播回放"
+  ],
+  "entertainment": {
+    "_comment": "娱乐化标签：命中 2 个及以上即判定为吐槽/整活向，不算严肃科普",
+    "markers": ["搞笑", "吐槽", "猎奇", "离谱", "沙雕", "整活", "段子", "名场面"],
+    "min_hits": 2
+  },
+  "pick": {
+    "count": 5,
+    "max_per_topic": 2
+  },
+  "policy": "policy/current_policy.py",
+  "repo": {
+    "_comment": "代码与去重状态的 GitHub 私有仓库。remote_url 授权后填入，run_daily.sh 会用它做 pull / push。",
+    "path": "/workspace/bili-history-daily",
+    "remote_url": "",
+    "branch": "main"
+  }
+}

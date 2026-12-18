@@ -1,0 +1,10 @@
+{
+  "site_id": "37qhdpu2qm7e91n3mjh",
+  "url": "https://37qhdpu2qm7e91n3mjh.traesite.cn",
+  "access": "public",
+  "deploy_type": "static-web",
+  "site_name": "今日历史长视频",
+  "source_dir": "/workspace/bili-history-daily/site",
+  "entry": "/workspace/bili-history-daily/site/index.html",
+  "note": "重新部署同一 site_id 时 URL 不变；不要新建站点，否则会换域名。"
+}
