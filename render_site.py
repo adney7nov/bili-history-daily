@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 from pathlib import Path
@@ -59,7 +60,8 @@ def render_history(state: dict) -> str:
     pushed = state.get("pushed") or {}
     if not pushed:
         return ""
-    rows = sorted(pushed.items(), key=lambda kv: (kv[1].get("date", ""), kv[1].get("title", "")), reverse=True)[:60]
+    # 完整的已推送历史（不截断）：这是去重可追溯的唯一依据，脚本每天从页面读回它
+    rows = sorted(pushed.items(), key=lambda kv: (kv[1].get("date", ""), kv[1].get("title", "")), reverse=True)
     by_date: dict[str, list[tuple[str, dict]]] = {}
     for bvid, info in rows:
         by_date.setdefault(info.get("date", "未知"), []).append((bvid, info))
@@ -77,6 +79,26 @@ def render_history(state: dict) -> str:
     <summary>已推送过的视频（{len(pushed)} 条，不再重复推送）</summary>
     {''.join(blocks)}
   </details>"""
+
+
+def embed_state(state: dict) -> str:
+    """把完整去重状态嵌入页面（base64 包一层，避免标题里的特殊字符破坏 HTML）。
+
+    每日流水线会匿名抓取本页并解码这段数据，作为"哪些已经推过"的唯一来源，
+    因此不依赖任何本地缓存或 GitHub 登录态。
+    """
+    payload = json.dumps(
+        {
+            "schema": 1,
+            "run_index": int(state.get("run_index", 0)),
+            "updated_at": state.get("updated_at"),
+            "pushed": state.get("pushed") or {},
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    b64 = base64.b64encode(payload.encode("utf-8")).decode("ascii")
+    return f'<script type="application/json" id="pushed-state" data-encoding="base64">{b64}</script>'
 
 
 PAGE = """<!DOCTYPE html>
@@ -187,8 +209,10 @@ PAGE = """<!DOCTYPE html>
     <p>每天 20:00（北京时间）自动更新同一网址，收藏即可长期回访。</p>
     <p>筛选口径：时长 ≥ {min_duration} 分钟、播放 ≥ {min_play} 万、排除搬运 / 切片二创 / AI 配音 / 合集拼盘；已推送过的视频不再重复。</p>
     <p>数据来自 B 站公开搜索接口，匿名访问，不使用任何账号。所有条目均为实际抓取结果，抓取失败时如实标注，不做补造。</p>
+    <p>本页内嵌完整「已推送清单」，每天的去重就是从这个页面读回来的，无需登录任何服务。</p>
   </footer>
 </div>
+{state_json}
 </body>
 </html>
 """
@@ -223,6 +247,7 @@ def render(latest: dict, state: dict, config: dict) -> Path:
         note_html=note_html,
         cards=cards,
         history=render_history(state),
+        state_json=embed_state(state),
         min_duration=config["thresholds"]["min_duration_sec"] // 60,
         min_play=config["thresholds"]["min_play"] // 10000,
     )

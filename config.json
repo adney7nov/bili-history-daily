@@ -70,7 +70,7 @@
   },
   "policy": "policy/current_policy.py",
   "repo": {
-    "_comment": "代码与去重状态的 GitHub 私有仓库。remote_url 授权后填入，run_daily.sh 会用它做 pull / push。",
+    "_comment": "公开仓库，匿名 https 拉取即可，不需要任何登录态。去重状态以线上页面内嵌清单为准，data/state.json 仅作本地缓存。",
     "path": "/workspace/bili-history-daily",
     "remote_url": "https://github.com/adney7nov/bili-history-daily.git",
     "branch": "main"

@@ -7,6 +7,8 @@
   "source_dir": "/workspace/bili-history-daily/site",
   "entry": "/workspace/bili-history-daily/site/index.html",
   "repo_url": "https://github.com/adney7nov/bili-history-daily",
-  "repo_clone": "gh repo clone adney7nov/bili-history-daily /workspace/bili-history-daily",
+  "repo_visibility": "public",
+  "repo_clone": "git -c credential.helper= clone https://github.com/adney7nov/bili-history-daily.git /workspace/bili-history-daily",
+  "state_source": "线上页面内嵌的 pushed-state（base64 JSON）；data/state.json 只是本地缓存",
   "note": "重新部署同一 site_id 时 URL 不变；不要新建站点，否则会换域名。"
 }
