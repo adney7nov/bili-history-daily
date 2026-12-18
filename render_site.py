@@ -264,10 +264,23 @@ def render_failure(step: str, reason: str, config: dict) -> Path:
     return render(latest, state, config)
 
 
+DEFAULT_CONFIG = {
+    "thresholds": {"min_duration_sec": 600, "min_play": 50000},
+}
+
+
+def load_config_safely() -> dict:
+    """配置损坏时也要能画出"失败提示页"，所以这里永不抛异常。"""
+    try:
+        return json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    except Exception:
+        return DEFAULT_CONFIG
+
+
 if __name__ == "__main__":
     import sys
 
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    cfg = load_config_safely()
     if len(sys.argv) >= 3 and sys.argv[1] == "--fail":
         print(render_failure(sys.argv[2], sys.argv[3], cfg))
     else:
