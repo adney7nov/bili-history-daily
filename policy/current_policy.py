@@ -47,6 +47,11 @@ def is_allowed(cand: dict, cfg: dict) -> tuple[bool, str]:
         if word.lower() in blob.lower():
             return False, f"命中排除词「{word}」（搬运/切片/二创/合集/架空/游戏/旅游类）"
 
+    # AI 生成/还原类：标题、标签、UP 主名任一命中即拒（比只排「AI配音」更严）
+    for pattern in (cfg.get("ai_markers") or {}).get("patterns", []):
+        if re.search(pattern, blob, re.IGNORECASE):
+            return False, f"命中 AI 生成/还原特征「{pattern}」"
+
     # 结构规则：标题里出现「第 12 集 / P3 /（上）」这类多集标记，多为合集拼盘
     if re.search(r"(第\s*\d+\s*[集期话]|P\d{1,2}\b|\(\s*[上中下]\s*\)|（\s*[上中下]\s*）)", cand["title"]):
         return False, "标题含分集/分P标记，疑似合集"

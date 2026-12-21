@@ -35,7 +35,7 @@
     ]
   },
   "thresholds": {
-    "min_duration_sec": 600,
+    "min_duration_sec": 900,
     "max_duration_sec": 10800,
     "min_play": 50000,
     "max_age_days": 540,
@@ -59,6 +59,29 @@
     "自驾", "旅游", "打卡", "vlog", "Vlog", "VLOG", "攻略", "游记", "探店", "穷游", "挑战",
     "reaction", "Reaction", "直播回放"
   ],
+  "ai_markers": {
+    "_comment": "AI 生成/AI 还原类特征（正则，忽略大小写）。标题、标签、UP 主名任一命中即拒。独立 AI 词用边界匹配，避免误伤英文单词内部的 ai。",
+    "patterns": [
+      "(?<![A-Za-z0-9])AI(?![A-Za-z0-9])",
+      "AIGC",
+      "人工智能生成",
+      "AI\\s*还原",
+      "AI\\s*生成",
+      "AI\\s*历史",
+      "AI\\s*短片",
+      "AI\\s*修复",
+      "AI\\s*配音",
+      "AI\\s*合成",
+      "AI\\s*动画",
+      "AI\\s*制作",
+      "AI\\s*创作",
+      "AI\\s*剧情",
+      "AI\\s*大片",
+      "AI\\s*视频",
+      "AI\\s*绘图",
+      "AI\\s*全流程"
+    ]
+  },
   "entertainment": {
     "_comment": "娱乐化标签：命中 2 个及以上即判定为吐槽/整活向，不算严肃科普",
     "markers": ["搞笑", "吐槽", "猎奇", "离谱", "沙雕", "整活", "段子", "名场面"],

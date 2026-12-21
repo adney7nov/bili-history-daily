@@ -179,6 +179,9 @@ PAGE = """<!DOCTYPE html>
     background: #fdf1f1; border: 1px solid #e3bcbc; color: #8f1f1f;
     border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px;
   }}
+  .note.info {{
+    background: #f6f3ea; border-color: #e0d6c1; color: #5c5346;
+  }}
   .history {{ margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px; }}
   .history summary {{ cursor: pointer; font-size: 14px; color: var(--sub); padding: 6px 0; }}
   .h-day {{ margin: 10px 0 14px; }}
@@ -227,7 +230,8 @@ def render(latest: dict, state: dict, config: dict) -> Path:
     status_text, status_class = STATUS_TEXT.get(status, ("已更新", "ok"))
 
     note = latest.get("note")
-    note_html = f'<div class="note">{esc(note)}</div>' if note else ""
+    note_cls = "note info" if latest.get("note_kind") == "info" else "note"
+    note_html = f'<div class="{note_cls}">{esc(note)}</div>' if note else ""
     if latest.get("status") == "down":
         detail = "；".join(f"{f['query']}：{f['reason']}" for f in report.get("failed", [])[:3])
         if detail:
