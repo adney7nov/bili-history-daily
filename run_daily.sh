@@ -94,6 +94,9 @@ fail() {
 # ---------- 1. 拉取公开仓库（匿名） ----------
 if [ -d .git ]; then
   if [ -n "$REMOTE" ]; then
+    # 每天生成的产物不参与版本比对：先丢弃本地改动，避免 pull 因冲突失败
+    # （state/latest/index 每次都会从页面状态重新生成，丢弃是安全的）
+    git checkout -- data/state.json data/latest.json data/history.jsonl site/index.html 2>/dev/null || true
     log "匿名拉取 $REMOTE ($BRANCH) …"
     if ! GIT_TERMINAL_PROMPT=0 git -c credential.helper= pull --ff-only origin "$BRANCH" >/dev/null 2>&1; then
       fail "仓库拉取" "匿名 git pull 失败（公开仓库不可达或本地有冲突），代码可能不是最新"
